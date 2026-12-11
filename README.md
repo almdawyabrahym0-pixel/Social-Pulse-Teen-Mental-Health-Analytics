@@ -1,6 +1,3 @@
-# Social-Pulse-Teen-Mental-Health-Analytics
-An end-to-end data analytics project exploring the impact of social media (TikTok, Instagram) on teen mental health, sleep patterns, and academic performance. Built with Python, SQL Server, and Power BI.
-
 # 📊 Social Pulse: Teen Mental Health & Social Media Analytics
 
 An end-to-end data analytics project investigating the correlation between social media usage (TikTok, Instagram), daily habits, and mental health metrics among teenagers.
@@ -34,8 +31,8 @@ The Power BI report consists of 4 main interactive pages:
 
 ## ⚙️ Workflow & Code Snippets
 
-## 1. Data Cleaning & Validation (Python)
-python
+### 1. Data Cleaning & Validation (Python)
+```python
 import pandas as pd
 
 # Load dataset
@@ -44,8 +41,10 @@ df = pd.read_csv('Teen_Mental_Health_Dataset.csv')
 # Check basic info and null values
 print(df.info())
 print(df.isnull().sum())
-2. Database Migration (SQLAlchemy)
-Python
+```
+
+### 2. Database Migration (SQLAlchemy)
+```python
 from sqlalchemy import create_engine
 
 server = 'HEMA'
@@ -54,10 +53,12 @@ connection_string = f'mssql+pyodbc://@{server}/{database}?driver=ODBC+Driver+17+
 engine = create_engine(connection_string)
 
 df.to_sql('Teen_Mental_Health', con=engine, if_exists='replace', index=False)
-3. SQL View Creation
-SQL
+```
+
+### 3. SQL View Creation
+```sql
 CREATE VIEW vw_SocialMedia_MentalHealth_Analysis AS
-SELECT 
+SELECT
     platform_usage,
     COUNT(*) AS total_user_count,
     ROUND(AVG(daily_social_media_hours), 2) AS avg_daily_usage,
@@ -65,7 +66,21 @@ SELECT
     ROUND(AVG(sleep_hours), 2) AS avg_sleep_hours
 FROM Teen_Mental_Health
 GROUP BY platform_usage;
-👨‍💻 Author
+```
+
+---
+
+## 📂 Repository Structure
+- `Data/Teen_Mental_Health_Dataset.csv`: The dataset, 1,200 records.
+- `Python/Python_script.ipynb`: The cleaning and database load notebook.
+- `SQL/Select.sql`, `SQL/VIEW.sql`: The queries and the reporting view used for the dashboard.
+- `Dashboard/Dashboard.pbix`: The Power BI report.
+- `Dashboard/Logo/`: Logo files used in the report.
+- `Dashboard/Screens/`: Page screenshots: `Cover.png`, `Overview.png`, `Lifestyle.png`, `Recommendations.png`.
+
+---
+
+## 👨‍💻 Author
 Ibrahim Al-Maadawi
 
 Data Analyst & Business Intelligence Enthusiast
