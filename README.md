@@ -1,86 +1,35 @@
-# 📊 Social Pulse: Teen Mental Health & Social Media Analytics
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2600&pause=900&color=E11D48&center=true&vCenter=true&width=760&height=44&lines=Social+Pulse%3A+Teen+Mental+Health" alt="Social Pulse: Teen Mental Health" />
+</p>
 
-An end-to-end data analytics project investigating the correlation between social media usage (TikTok, Instagram), daily habits, and mental health metrics among teenagers.
+<p align="center">
+  Social media use, sleep, stress and grades across 1,200 teens, compared side by side in a dashboard that filters every card and chart.
+</p>
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-121828?style=for-the-badge&logo=python&logoColor=e11d48" alt="Python" />
+  <img src="https://img.shields.io/badge/SQL_Server-121828?style=for-the-badge&logo=microsoftsqlserver&logoColor=e11d48" alt="SQL Server" />
+  <img src="https://img.shields.io/badge/Power_BI-121828?style=for-the-badge&logo=powerbi&logoColor=e11d48" alt="Power BI" />
+  <a href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
+</p>
 
-## 🚀 Project Overview
-This project processes, stores, models, and visualizes a dataset of **1,200 records** to uncover critical insights regarding screen time, sleep deprivation, stress, and academic performance.
+<p align="center">
+  <a href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/"><img src="Dashboard/Screens/Dashboard.png" alt="Social Pulse dashboard: usage, sleep, stress and academic performance by platform" width="100%" /></a>
+</p>
 
-* **Data Cleaning & Exploration:** Performed using Python (Pandas) inside Jupyter Notebooks.
-* **Database & Management:** Loaded and structured using SQL Server via SQLAlchemy.
-* **Business Intelligence:** Visualized with an interactive, multi-page Power BI dashboard.
+### What it answers
 
----
+- **How much time these teens spend.** Across the 1,200 records, daily social media use averages 4.54 hours and sleep averages 6.45 hours.
+- **Which platform dominates.** Instagram is the most common single platform (411 teens), TikTok is close behind (398), and 391 use both.
+- **What the numbers say about the link.** Daily usage correlates at about zero with sleep (r = -0.01), stress (0.03) and academic performance (0.01), so the report shows the comparison rather than a relationship.
+- **What else the report breaks out.** Sleep, stress and anxiety are compared by platform and by social interaction level on the Recommendations page.
 
-## 🛠️ Tech Stack & Tools
-* **Python:** Pandas, SQLAlchemy, PyODBC (Data Preprocessing & ETL)
-* **SQL Server:** Database creation, views, and aggregations
-* **Power BI:** Interactive Dashboard & Data Visualization
+### How it was built
 
----
+`Python/Python_script.ipynb` cleans `Data/Teen_Mental_Health_Dataset.csv` in pandas and loads it into SQL Server with SQLAlchemy; `SQL/VIEW.sql` creates `vw_SocialMedia_MentalHealth_Analysis` with per-platform counts and averages; `Dashboard/Dashboard.pbix` is the four-page Power BI report (Cover, Overview, Lifestyle, Recommendations); `index.html` renders the web dashboard.
 
-## 📈 Key Insights & Dashboard Pages
-The Power BI report consists of 4 main interactive pages:
-1. **Overview:** High-level metrics tracking total users (1,200), average daily usage (4.54 hours), sleep hours, and stress indices.
-2. **Lifestyle:** Examines how screen time before sleep interferes with academic performance and sleep hours across platforms.
-3. **Recommendations:** Highlights the protective role of social interaction levels and tracks demographic distributions.
-4. **Cover:** Professional project branding and navigation.
-
----
-
-## ⚙️ Workflow & Code Snippets
-
-### 1. Data Cleaning & Validation (Python)
-```python
-import pandas as pd
-
-# Load dataset
-df = pd.read_csv('Teen_Mental_Health_Dataset.csv')
-
-# Check basic info and null values
-print(df.info())
-print(df.isnull().sum())
-```
-
-### 2. Database Migration (SQLAlchemy)
-```python
-from sqlalchemy import create_engine
-
-server = 'HEMA'
-database = 'TEST'
-connection_string = f'mssql+pyodbc://@{server}/{database}?driver=ODBC+Driver+17+for+SQLServer&trusted_connection=yes'
-engine = create_engine(connection_string)
-
-df.to_sql('Teen_Mental_Health', con=engine, if_exists='replace', index=False)
-```
-
-### 3. SQL View Creation
-```sql
-CREATE VIEW vw_SocialMedia_MentalHealth_Analysis AS
-SELECT
-    platform_usage,
-    COUNT(*) AS total_user_count,
-    ROUND(AVG(daily_social_media_hours), 2) AS avg_daily_usage,
-    ROUND(AVG(stress_level), 2) AS avg_stress_level,
-    ROUND(AVG(sleep_hours), 2) AS avg_sleep_hours
-FROM Teen_Mental_Health
-GROUP BY platform_usage;
-```
-
----
-
-## 📂 Repository Structure
-- `Data/Teen_Mental_Health_Dataset.csv`: The dataset, 1,200 records.
-- `Python/Python_script.ipynb`: The cleaning and database load notebook.
-- `SQL/Select.sql`, `SQL/VIEW.sql`: The queries and the reporting view used for the dashboard.
-- `Dashboard/Dashboard.pbix`: The Power BI report.
-- `Dashboard/Logo/`: Logo files used in the report.
-- `Dashboard/Screens/`: Page screenshots: `Cover.png`, `Overview.png`, `Lifestyle.png`, `Recommendations.png`.
-
----
-
-## 👨‍💻 Author
-Ibrahim Al-Maadawi
-
-Data Analyst & Business Intelligence Enthusiast
+<p align="center">
+  <a href="https://github.com/almdawyabrahym0-pixel/Social-Pulse-Teen-Mental-Health-Analytics"><img src="https://img.shields.io/badge/Repository-121828?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
+  <a href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
+  <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-0a0d14?style=for-the-badge&logo=googlechrome&logoColor=e11d48" alt="Portfolio" /></a>
+</p>
