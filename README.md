@@ -74,11 +74,7 @@ Every check, with the method and what it does not cover, is in [`docs/DATA_QUALI
 
 `Data/Teen_Mental_Health_Dataset.csv` holds 1,200 records with no missing values and no duplicate rows, but the repository does not record where it came from or how it was collected: no survey, no sample design, no publisher. The stress, anxiety and addiction columns are ordinal scores whose scale is not defined in the file, and `depression_label` is a binary flag with no stated derivation, so they are compared as they stand rather than treated as clinical measures. The file is a single snapshot with no time dimension, so nothing in it shows change over time or cause and effect. The near-zero correlations between daily use and sleep, stress and academic performance are reported as the absence of a relationship in this file, not as evidence about teenagers in general.
 
-<p align="center">
-  <a href="https://github.com/almdawyabrahym0-pixel/Social-Pulse-Teen-Mental-Health-Analytics"><img src="https://img.shields.io/badge/Repository-121828?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
-  <a href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
-  <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-0a0d14?style=for-the-badge&logo=googlechrome&logoColor=e11d48" alt="Portfolio" /></a>
-</p>
+
 
 ## Dashboard
 
@@ -117,3 +113,9 @@ The full walkthrough, including the data step and the SQL Server load, is in
 
 Run `python scripts/check_repo.py` to re-check the data and the documentation contract; the same script is
 ready as a GitHub Actions job in `scripts/ci/checks.yml`.
+
+<p align="center">
+  <a href="https://github.com/almdawyabrahym0-pixel/Social-Pulse-Teen-Mental-Health-Analytics"><img src="https://img.shields.io/badge/Repository-121828?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
+  <a href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
+  <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-0a0d14?style=for-the-badge&logo=googlechrome&logoColor=e11d48" alt="Portfolio" /></a>
+</p>
