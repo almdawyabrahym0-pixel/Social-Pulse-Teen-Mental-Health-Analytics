@@ -13,6 +13,40 @@
   <a href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
 </p>
 
+## Architecture
+
+<p align="center">
+  <img src="docs/ARCHITECTURE.svg" alt="Social Pulse architecture: one CSV of 1,200 teens, pandas notebook, SQL Server view, four-page Power BI report and static page" width="100%" />
+</p>
+
+The file is a single snapshot with no time dimension, so the report compares groups rather than trends: platform against platform, interaction level against interaction level. Where the data shows no relationship, the page says so instead of drawing a line.
+
+## Dashboard
+
+<p align="center">
+  <a href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/"><img src="Dashboard/Screens/web_overview.png" alt="Social Pulse dashboard, live page: daily usage, sleep, stress and academic performance averages" width="100%" /></a>
+</p>
+<p align="center">
+  <img src="Dashboard/Screens/web_detail.png" alt="Social Pulse dashboard, live page: usage and sleep scatter with a flat line, stress and anxiety by platform, screen time before bed" width="100%" />
+</p>
+<p align="center"><sub>Screenshots captured from the live page on 30 December 2026, 2400 px wide.</sub></p>
+
+## Running it from zero
+
+```bash
+pip install pandas jupyter sqlalchemy pyodbc
+jupyter notebook Python/Python_script.ipynb
+```
+
+The full walkthrough, including the data step and the SQL Server load, is in
+[`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+
+## Documentation
+
+- [`docs/DATA_SOURCE.md`](docs/DATA_SOURCE.md) - where the data comes from, its period, size and licence.
+- [`docs/DATA_QUALITY_CHECKS.md`](docs/DATA_QUALITY_CHECKS.md) - every check run against the files, with its result.
+- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) - setup, data, pipeline, SQL load and dashboard rebuild.
+
 <p align="center">
   <a href="https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/"><img src="Dashboard/Screens/Dashboard.png" alt="Social Pulse dashboard: usage, sleep, stress and academic performance by platform" width="100%" /></a>
 </p>
